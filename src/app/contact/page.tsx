@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import MapEmbed from "../../components/MapEmbed";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact Us",
   description:
     "Get in touch with Jones Properties. Call (423) 472-4000 or visit us at 201 Keith Street SW, Suite 80, Cleveland, TN 37311.",

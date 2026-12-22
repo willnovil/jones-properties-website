@@ -41,7 +41,7 @@ export default function PropertyCard({ listing }: PropertyCardProps) {
 
   return (
     <Link
-      href={`/properties/${property.propertyId}`}
+      href={`/properties/${property.slug || property.propertyId}`}
       className="group bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-xl border border-gray-100 transition-all duration-300 hover:-translate-y-1"
     >
       {/* Image */}
@@ -49,7 +49,7 @@ export default function PropertyCard({ listing }: PropertyCardProps) {
         {property.images.length > 0 && property.images[0].url ? (
           <Image
             src={property.images[0].url}
-            alt={property.propertyName}
+            alt={`${property.propertyName}, ${typeLabel === "Commercial" ? "commercial space for lease" : typeLabel.toLowerCase() + " for rent"} in ${property.city}, ${property.state}`}
             fill
             className="object-cover group-hover:scale-105 transition-transform duration-300"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

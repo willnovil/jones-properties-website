@@ -3,6 +3,7 @@ import Link from "next/link";
 import { staticPages } from "../../data/static-pages";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/development" },
   title: "Development",
   description:
     "Jones Properties develops residential and commercial properties in Cleveland, TN. Building quality spaces for our growing community.",

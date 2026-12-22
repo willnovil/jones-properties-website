@@ -2,27 +2,22 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import JsonLd from "../components/seo/JsonLd";
+import { OFFICE, SITE_URL } from "../lib/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Jones Properties | Cleveland, TN Rental Properties",
+    default: "Jones Properties | Apartments & Houses for Rent in Cleveland, TN",
     template: "%s | Jones Properties",
   },
   description:
-    "Quality rental properties in Cleveland, Tennessee. Browse 500+ apartments, houses, and commercial spaces for rent. Online tenant portal available.",
-  keywords: [
-    "Cleveland TN rentals",
-    "Cleveland Tennessee apartments",
-    "rental properties Cleveland TN",
-    "houses for rent Cleveland TN",
-    "Jones Properties",
-    "commercial space Cleveland TN",
-  ],
+    "Apartments, houses and commercial space for rent in Cleveland, Tennessee, direct from a local owner. See photos, rent and what is open now. Call (423) 472-4000.",
   openGraph: {
     title: "Jones Properties | Live in Cleveland, TN",
     description:
       "500+ apartments, houses & commercial spaces for rent. Call (423) 472-4000",
-    url: "https://www.jonesproperties.biz",
+    url: SITE_URL,
     siteName: "Jones Properties",
     locale: "en_US",
     type: "website",
@@ -35,21 +30,25 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
+// The business itself. Sent to Google on every page, so the name, address and
+// phone here must match the Google Business listing exactly.
+const businessJsonLd = {
   "@context": "https://schema.org",
   "@type": "RealEstateAgent",
-  name: "Jones Properties",
+  "@id": `${SITE_URL}/#business`,
+  name: OFFICE.name,
   description:
-    "Quality rental properties in Cleveland, Tennessee. 500+ residential and commercial spaces for rent.",
-  url: "https://www.jonesproperties.biz",
-  telephone: "(423) 472-4000",
-  email: "ehale@jonesmanagement.com",
+    "Locally owned apartments, houses and commercial space for rent in Cleveland, Tennessee.",
+  url: SITE_URL,
+  image: `${SITE_URL}/opengraph-image`,
+  telephone: OFFICE.phoneTel,
+  email: OFFICE.email,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "201 Keith Street SW, Suite 80",
-    addressLocality: "Cleveland",
-    addressRegion: "TN",
-    postalCode: "37311",
+    streetAddress: OFFICE.street,
+    addressLocality: OFFICE.city,
+    addressRegion: OFFICE.state,
+    postalCode: OFFICE.zip,
     addressCountry: "US",
   },
   openingHoursSpecification: {
@@ -58,14 +57,23 @@ const jsonLd = {
     opens: "08:00",
     closes: "17:00",
   },
-  areaServed: {
-    "@type": "City",
-    name: "Cleveland",
-    containedInPlace: {
-      "@type": "State",
-      name: "Tennessee",
+  areaServed: [
+    {
+      "@type": "City",
+      name: "Cleveland",
+      containedInPlace: { "@type": "State", name: "Tennessee" },
     },
-  },
+    { "@type": "AdministrativeArea", name: "Bradley County, Tennessee" },
+  ],
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: OFFICE.name,
+  url: SITE_URL,
+  publisher: { "@id": `${SITE_URL}/#business` },
 };
 
 export default function RootLayout({
@@ -76,10 +84,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={businessJsonLd} />
+        <JsonLd data={websiteJsonLd} />
       </head>
       <body className="antialiased min-h-screen flex flex-col">
         <Header />

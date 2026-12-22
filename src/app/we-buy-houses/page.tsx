@@ -3,6 +3,7 @@ import Link from "next/link";
 import { staticPages } from "../../data/static-pages";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/we-buy-houses" },
   title: "We Buy Houses",
   description:
     "Jones Properties buys houses in Cleveland, TN. Fair cash offers, quick closing, no repairs needed. Contact us today.",
