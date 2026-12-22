@@ -1,5 +1,7 @@
 export interface Property {
   propertyId: string;
+  /** Readable address for the page, set by assignSlugs() in src/lib/seo.ts. */
+  slug?: string;
   propertyName: string;
   address: string;
   city: string;

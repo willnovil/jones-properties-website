@@ -36,7 +36,9 @@ export function getStaticListings(
       for (const rc of rentCafeProperties) {
         const rcNum = leadingNumber(rc.address) || leadingNumber(rc.name);
         if (rcNum === entryNum) {
-          const entryWords = normAddr.split(" ").filter((w) => w.length > 2);
+          // Street words only: the shared house number must not count as a match,
+          // or "240 Oak St" is thrown out because "240 Winding Creek" exists.
+          const entryWords = normAddr.split(" ").filter((w) => w.length > 2 && !/^[\d-]+$/.test(w));
           const rcWords = normalize(rc.address).split(" ").filter((w) => w.length > 2);
           const overlap = entryWords.some((w) => rcWords.includes(w));
           if (overlap) return false;

@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/tenant-portal" },
   title: "Tenant Portal",
   description:
     "Access the Jones Properties tenant portal to pay rent, submit maintenance requests, and view your lease information.",

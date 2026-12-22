@@ -4,7 +4,8 @@ import { getPropertyListings } from "../../lib/rentcafe";
 import { PropertyType } from "../../lib/types";
 
 export const metadata: Metadata = {
-  title: "Properties for Rent",
+  alternates: { canonical: "/properties" },
+  title: "Rental Properties in Cleveland, TN",
   description:
     "Browse apartments, houses, and commercial properties for rent in Cleveland, TN. Filter by type, bedrooms, and price range.",
 };
@@ -32,7 +33,7 @@ export default async function PropertiesPage({
             Browse Our Portfolio
           </p>
           <h1 className="font-heading text-3xl md:text-4xl font-bold text-white mb-4">
-            Properties for Rent
+            Rental Properties in Cleveland, TN
           </h1>
           <p className="font-body text-white/60 text-lg max-w-2xl">
             Explore our selection of apartments, houses, and commercial spaces

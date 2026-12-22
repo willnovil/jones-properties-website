@@ -3,6 +3,7 @@ import Link from "next/link";
 import { staticPages } from "../../data/static-pages";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/capital-investment" },
   title: "Capital Investment",
   description:
     "Jones Properties invests in Cleveland, TN real estate. Strategic property acquisitions and improvements for long-term community growth.",

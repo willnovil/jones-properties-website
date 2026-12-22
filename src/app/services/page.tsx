@@ -3,6 +3,7 @@ import Link from "next/link";
 import { staticPages } from "../../data/static-pages";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services" },
   title: "Property Services",
   description:
     "Quality rental properties in Cleveland, TN. Well-maintained apartments, houses, and commercial spaces with professional on-site management.",

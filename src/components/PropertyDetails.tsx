@@ -1,6 +1,7 @@
 import { PropertyListing } from "../lib/types";
 import { formatCurrency, formatBedsBaths, formatSqft } from "../lib/utils";
 import AvailabilityBadge from "./AvailabilityBadge";
+import { getNotice } from "../data/property-notices";
 
 interface PropertyDetailsProps {
   listing: PropertyListing;
@@ -8,6 +9,16 @@ interface PropertyDetailsProps {
 
 export default function PropertyDetails({ listing }: PropertyDetailsProps) {
   const { property, floorPlans, availableUnits } = listing;
+  // Online application (RentCafe). Each open unit has its own link from the feed;
+  // the property link opens the same application with every open unit listed.
+  const unitApplyUrls = availableUnits.map((u) => u.applyUrl).filter((u): u is string => Boolean(u));
+  const applyUrl =
+    unitApplyUrls.length === 1
+      ? unitApplyUrls[0]
+      : unitApplyUrls.length > 1
+      ? `${unitApplyUrls[0].split("?")[0]}?stepname=Apartments&myOlePropertyId=${property.propertyId}`
+      : "";
+  const notice = listing.availableCount > 0 ? undefined : getNotice(property.propertyId);
 
   return (
     <div className="space-y-8">
@@ -17,11 +28,18 @@ export default function PropertyDetails({ listing }: PropertyDetailsProps) {
           <span className="bg-primary/10 text-primary text-xs font-body font-semibold px-3 py-1 rounded-full capitalize">
             {property.type}
           </span>
-          <AvailabilityBadge
-            available={listing.availableCount > 0}
-            count={listing.availableCount > 0 ? listing.availableCount : undefined}
-            size="md"
-          />
+          {notice ? (
+            <span className="inline-flex items-center gap-1.5 font-body font-semibold rounded-full text-sm px-4 py-1.5 bg-amber-500 text-white shadow-md">
+              <span className="w-2 h-2 rounded-full bg-white" />
+              {notice.label}
+            </span>
+          ) : (
+            <AvailabilityBadge
+              available={listing.availableCount > 0}
+              count={listing.availableCount > 0 ? listing.availableCount : undefined}
+              size="md"
+            />
+          )}
         </div>
         <h1 className="font-heading text-3xl md:text-4xl font-bold text-primary mb-2">
           {property.propertyName}
@@ -30,6 +48,15 @@ export default function PropertyDetails({ listing }: PropertyDetailsProps) {
           {property.address}, {property.city}, {property.state} {property.zip}
         </p>
       </div>
+
+      {notice && (
+        <div className="bg-amber-50 border border-amber-300 rounded-lg p-5">
+          <p className="font-heading text-lg font-bold text-amber-800">{notice.message}</p>
+          <p className="font-body text-amber-900/80 text-sm mt-1">
+            Call (423) 472-4000 for details.
+          </p>
+        </div>
+      )}
 
       {/* Description */}
       {property.description && (
@@ -127,12 +154,23 @@ export default function PropertyDetails({ listing }: PropertyDetailsProps) {
                         : "Now"}
                     </td>
                     <td className="py-3">
-                      <a
-                        href="/contact"
-                        className="font-body text-sm font-semibold text-accent hover:text-accent-light transition-colors"
-                      >
-                        Inquire
-                      </a>
+                      {unit.applyUrl ? (
+                        <a
+                          href={unit.applyUrl}
+                          target="_blank"
+                          rel="noopener nofollow"
+                          className="inline-block bg-accent hover:bg-accent-light text-white font-body text-sm font-semibold py-1.5 px-4 rounded transition-colors whitespace-nowrap"
+                        >
+                          Apply
+                        </a>
+                      ) : (
+                        <a
+                          href="/contact"
+                          className="font-body text-sm font-semibold text-accent hover:text-accent-light transition-colors"
+                        >
+                          Inquire
+                        </a>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -162,8 +200,13 @@ export default function PropertyDetails({ listing }: PropertyDetailsProps) {
       )}
 
       {/* CTA */}
-      <div className="flex flex-col sm:flex-row gap-4 pt-4">
-        <a href="/contact" className="btn-primary text-center">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 pt-4">
+        {applyUrl && (
+          <a href={applyUrl} target="_blank" rel="noopener nofollow" className="btn-primary text-center">
+            Apply Online
+          </a>
+        )}
+        <a href="/contact" className={applyUrl ? "btn-outline text-center" : "btn-primary text-center"}>
           Contact Us About This Property
         </a>
         <a href="tel:4234724000" className="btn-outline text-center">

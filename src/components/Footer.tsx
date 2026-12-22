@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { landingPages } from "../data/landing-pages";
 
 const quickLinks = [
   { href: "/properties", label: "Available Properties" },
@@ -100,6 +101,27 @@ export default function Footer() {
               </p>
             </address>
           </div>
+        </div>
+      </div>
+
+      {/* Rentals by type, size and area */}
+      <div className="border-t border-white/10">
+        <div className="container-custom py-8">
+          <h4 className="font-heading text-sm font-semibold uppercase tracking-wider mb-4 text-accent">
+            Rentals in Cleveland, TN
+          </h4>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {landingPages.map((page) => (
+              <li key={page.slug}>
+                <Link
+                  href={`/${page.slug}`}
+                  className="font-body text-white/70 hover:text-accent text-sm transition-colors duration-200"
+                >
+                  {page.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 

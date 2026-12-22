@@ -1,4 +1,7 @@
-export default function robots() {
+import type { MetadataRoute } from "next";
+import { abs } from "../lib/site";
+
+export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
@@ -7,6 +10,6 @@ export default function robots() {
         disallow: ["/admin", "/api"],
       },
     ],
-    sitemap: "https://www.jonesproperties.biz/sitemap.xml",
+    sitemap: abs("/sitemap.xml"),
   };
 }

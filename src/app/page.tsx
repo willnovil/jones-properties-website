@@ -4,8 +4,10 @@ import HeroBanner from "../components/HeroBanner";
 import PropertyCard from "../components/PropertyCard";
 import CategoryCard from "../components/CategoryCard";
 import { getPropertyListings } from "../lib/rentcafe";
+import { landingPages } from "../data/landing-pages";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/" },
   title: "Jones Properties | Apartments & Houses for Rent in Cleveland, TN",
   description:
     "Browse 500+ apartments, houses, and commercial spaces for rent in Cleveland, Tennessee. Pet-friendly options available. Apply online today.",
@@ -79,7 +81,7 @@ export default async function HomePage() {
               title="Apartments"
               description="Modern apartment communities with convenient amenities and professional management."
               count={aptCount}
-              href="/properties?type=apartment"
+              href="/apartments-for-rent-cleveland-tn"
               icon={
                 <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
@@ -90,7 +92,7 @@ export default async function HomePage() {
               title="Houses"
               description="Single-family homes, duplexes, and townhomes with private yards and parking."
               count={houseCount}
-              href="/properties?type=house"
+              href="/houses-for-rent-cleveland-tn"
               icon={
                 <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
@@ -101,7 +103,7 @@ export default async function HomePage() {
               title="Commercial"
               description="Office suites and retail spaces in prime Cleveland locations."
               count={commercialCount}
-              href="/properties?type=commercial"
+              href="/commercial-space-for-lease-cleveland-tn"
               icon={
                 <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
@@ -109,6 +111,29 @@ export default async function HomePage() {
               }
             />
           </div>
+        </div>
+      </section>
+
+      {/* Popular searches */}
+      <section className="pb-16 bg-white">
+        <div className="container-custom">
+          <h2 className="font-heading text-xl font-bold text-primary mb-5 text-center">
+            Find a rental in Cleveland, TN
+          </h2>
+          <ul className="flex flex-wrap justify-center gap-3">
+            {landingPages
+              .filter((page) => listings.some(page.filter))
+              .map((page) => (
+                <li key={page.slug}>
+                  <Link
+                    href={`/${page.slug}`}
+                    className="inline-block bg-background border border-gray-200 hover:border-accent text-primary font-body font-semibold text-sm py-2 px-4 rounded-full transition-colors"
+                  >
+                    {page.h1}
+                  </Link>
+                </li>
+              ))}
+          </ul>
         </div>
       </section>
 

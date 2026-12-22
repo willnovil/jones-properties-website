@@ -16,10 +16,10 @@ export default function HeroBanner() {
       <div className="container-custom relative z-10 py-20">
         <div className="max-w-3xl">
           <p className="font-body text-accent-light text-sm font-semibold uppercase tracking-widest mb-4">
-            Cleveland, Tennessee
+            Modern Living in Cleveland, Tennessee
           </p>
           <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
-            Modern Living in{" "}
+            Apartments and Houses for Rent in{" "}
             <span className="text-accent-light">Cleveland, TN</span>
           </h1>
           <p className="font-body text-white/80 text-lg md:text-xl leading-relaxed mb-10 max-w-2xl">

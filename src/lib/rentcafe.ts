@@ -8,6 +8,7 @@ import {
 import { findPropertyImage } from "../data/property-images";
 import { getAllAdminPhotos, getImageOrder, type ImageOrderData } from "./blob-storage";
 import { getStaticListings } from "../data/static-properties";
+import { assignSlugs } from "./seo";
 
 const API_BASE = "https://api.rentcafe.com/rentcafeapi.aspx";
 const API_TOKEN = process.env.RENTCAFE_API_TOKEN;
@@ -281,6 +282,12 @@ function inferPropertyType(name: string, description: string, propertyId?: strin
   if (propertyId && PROPERTY_TYPE_OVERRIDES[propertyId]) {
     return PROPERTY_TYPE_OVERRIDES[propertyId];
   }
+  // A community with a name ("Stratford Arms", "College Arms Apartments", "Vance
+  // Village Condos") is an apartment community, whatever words its description uses.
+  // Rental houses in the feed are always named by their street address.
+  if (/apartments?|condos?/i.test(name) || !/^\s*\d/.test(name)) {
+    return "apartment";
+  }
   const text = `${name} ${description}`.toLowerCase();
   if (text.includes("commercial") || text.includes("office") || text.includes("retail") || text.includes("warehouse")) {
     return "commercial";
@@ -304,7 +311,7 @@ function inferPropertyType(name: string, description: string, propertyId?: strin
 
 export async function getPropertyListings(): Promise<PropertyListing[]> {
   if (!isApiConfigured) {
-    return getStaticListings([]);
+    return assignSlugs(getStaticListings([]));
   }
 
   const cached = getCached<PropertyListing[]>("all_listings");
@@ -404,7 +411,7 @@ export async function getPropertyListings(): Promise<PropertyListing[]> {
   const staticListings = getStaticListings(
     properties.map((p) => ({ address: p.address, name: p.propertyName }))
   );
-  const listings = [...rentCafeListings, ...staticListings];
+  const listings = assignSlugs([...rentCafeListings, ...staticListings]);
 
   setCache("all_listings", listings);
   return listings;
@@ -413,6 +420,16 @@ export async function getPropertyListings(): Promise<PropertyListing[]> {
 export async function getPropertyById(id: string): Promise<PropertyListing | null> {
   const listings = await getPropertyListings();
   return listings.find((l) => l.property.propertyId === id) || null;
+}
+
+/** Finds a listing by its readable address, or by its old numeric ID. */
+export async function getPropertyBySlugOrId(key: string): Promise<PropertyListing | null> {
+  const listings = await getPropertyListings();
+  return (
+    listings.find((l) => l.property.slug === key) ||
+    listings.find((l) => l.property.propertyId === key) ||
+    null
+  );
 }
 
 export async function getAvailableListings(): Promise<PropertyListing[]> {
