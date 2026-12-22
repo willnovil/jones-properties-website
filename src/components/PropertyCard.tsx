@@ -3,6 +3,7 @@ import Image from "next/image";
 import { PropertyListing } from "../lib/types";
 import { formatRentRange, formatBedsBaths } from "../lib/utils";
 import AvailabilityBadge from "./AvailabilityBadge";
+import { getNotice } from "../data/property-notices";
 
 interface PropertyCardProps {
   listing: PropertyListing;
@@ -10,6 +11,8 @@ interface PropertyCardProps {
 
 export default function PropertyCard({ listing }: PropertyCardProps) {
   const { property, floorPlans, availableCount, minRent, maxRent } = listing;
+
+  const notice = availableCount > 0 ? undefined : getNotice(property.propertyId);
 
   const bedsRange = floorPlans.length > 0
     ? {
@@ -71,7 +74,14 @@ export default function PropertyCard({ listing }: PropertyCardProps) {
 
         {/* Availability badge */}
         <div className="absolute top-3 right-3">
-          <AvailabilityBadge available={availableCount > 0} count={availableCount > 0 ? availableCount : undefined} />
+          {notice ? (
+            <span className="inline-flex items-center gap-1.5 font-body font-semibold rounded-full text-xs px-3 py-1 bg-amber-500 text-white shadow-md">
+              <span className="w-2 h-2 rounded-full bg-white" />
+              {notice.label}
+            </span>
+          ) : (
+            <AvailabilityBadge available={availableCount > 0} count={availableCount > 0 ? availableCount : undefined} />
+          )}
         </div>
       </div>
 
@@ -83,6 +93,9 @@ export default function PropertyCard({ listing }: PropertyCardProps) {
         <p className="font-body text-foreground/50 text-sm mb-3">
           {property.address}, {property.city}, {property.state}
         </p>
+        {notice && (
+          <p className="font-body text-amber-700 text-sm font-semibold mb-3">{notice.message}</p>
+        )}
 
         <div className="flex items-center justify-between pt-3 border-t border-gray-100">
           <div>

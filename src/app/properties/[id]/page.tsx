@@ -21,6 +21,7 @@ import {
 } from "../../../lib/seo";
 import { abs, OFFICE } from "../../../lib/site";
 import type { PropertyListing } from "../../../lib/types";
+import { getNotice } from "../../../data/property-notices";
 
 export const revalidate = 900;
 
@@ -67,7 +68,8 @@ function pageDescription(listing: PropertyListing): string {
     listing.minRent > 0
       ? ` Rent ${rentRangeText({ min: listing.minRent, max: listing.maxRent || listing.minRent })} a month.`
       : "";
-  const open = listing.availableCount > 0 ? " Available now." : "";
+  const notice = listing.availableCount > 0 ? undefined : getNotice(property.propertyId);
+  const open = listing.availableCount > 0 ? " Available now." : notice ? ` ${notice.message}` : "";
   const head = `${lead.charAt(0).toUpperCase()}${lead.slice(1)}${rent}${open}`;
   return clip(`${head} ${property.description || `Call Jones Properties at ${OFFICE.phone}.`}`);
 }

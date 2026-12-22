@@ -1,6 +1,7 @@
 import { PropertyListing } from "../lib/types";
 import { formatCurrency, formatBedsBaths, formatSqft } from "../lib/utils";
 import AvailabilityBadge from "./AvailabilityBadge";
+import { getNotice } from "../data/property-notices";
 
 interface PropertyDetailsProps {
   listing: PropertyListing;
@@ -8,6 +9,7 @@ interface PropertyDetailsProps {
 
 export default function PropertyDetails({ listing }: PropertyDetailsProps) {
   const { property, floorPlans, availableUnits } = listing;
+  const notice = listing.availableCount > 0 ? undefined : getNotice(property.propertyId);
 
   return (
     <div className="space-y-8">
@@ -17,11 +19,18 @@ export default function PropertyDetails({ listing }: PropertyDetailsProps) {
           <span className="bg-primary/10 text-primary text-xs font-body font-semibold px-3 py-1 rounded-full capitalize">
             {property.type}
           </span>
-          <AvailabilityBadge
-            available={listing.availableCount > 0}
-            count={listing.availableCount > 0 ? listing.availableCount : undefined}
-            size="md"
-          />
+          {notice ? (
+            <span className="inline-flex items-center gap-1.5 font-body font-semibold rounded-full text-sm px-4 py-1.5 bg-amber-500 text-white shadow-md">
+              <span className="w-2 h-2 rounded-full bg-white" />
+              {notice.label}
+            </span>
+          ) : (
+            <AvailabilityBadge
+              available={listing.availableCount > 0}
+              count={listing.availableCount > 0 ? listing.availableCount : undefined}
+              size="md"
+            />
+          )}
         </div>
         <h1 className="font-heading text-3xl md:text-4xl font-bold text-primary mb-2">
           {property.propertyName}
@@ -30,6 +39,15 @@ export default function PropertyDetails({ listing }: PropertyDetailsProps) {
           {property.address}, {property.city}, {property.state} {property.zip}
         </p>
       </div>
+
+      {notice && (
+        <div className="bg-amber-50 border border-amber-300 rounded-lg p-5">
+          <p className="font-heading text-lg font-bold text-amber-800">{notice.message}</p>
+          <p className="font-body text-amber-900/80 text-sm mt-1">
+            Call (423) 472-4000 for details.
+          </p>
+        </div>
+      )}
 
       {/* Description */}
       {property.description && (
