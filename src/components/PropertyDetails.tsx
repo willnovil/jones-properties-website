@@ -9,6 +9,15 @@ interface PropertyDetailsProps {
 
 export default function PropertyDetails({ listing }: PropertyDetailsProps) {
   const { property, floorPlans, availableUnits } = listing;
+  // Online application (RentCafe). Each open unit has its own link from the feed;
+  // the property link opens the same application with every open unit listed.
+  const unitApplyUrls = availableUnits.map((u) => u.applyUrl).filter((u): u is string => Boolean(u));
+  const applyUrl =
+    unitApplyUrls.length === 1
+      ? unitApplyUrls[0]
+      : unitApplyUrls.length > 1
+      ? `${unitApplyUrls[0].split("?")[0]}?stepname=Apartments&myOlePropertyId=${property.propertyId}`
+      : "";
   const notice = listing.availableCount > 0 ? undefined : getNotice(property.propertyId);
 
   return (
@@ -145,12 +154,23 @@ export default function PropertyDetails({ listing }: PropertyDetailsProps) {
                         : "Now"}
                     </td>
                     <td className="py-3">
-                      <a
-                        href="/contact"
-                        className="font-body text-sm font-semibold text-accent hover:text-accent-light transition-colors"
-                      >
-                        Inquire
-                      </a>
+                      {unit.applyUrl ? (
+                        <a
+                          href={unit.applyUrl}
+                          target="_blank"
+                          rel="noopener nofollow"
+                          className="inline-block bg-accent hover:bg-accent-light text-white font-body text-sm font-semibold py-1.5 px-4 rounded transition-colors whitespace-nowrap"
+                        >
+                          Apply
+                        </a>
+                      ) : (
+                        <a
+                          href="/contact"
+                          className="font-body text-sm font-semibold text-accent hover:text-accent-light transition-colors"
+                        >
+                          Inquire
+                        </a>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -180,8 +200,13 @@ export default function PropertyDetails({ listing }: PropertyDetailsProps) {
       )}
 
       {/* CTA */}
-      <div className="flex flex-col sm:flex-row gap-4 pt-4">
-        <a href="/contact" className="btn-primary text-center">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 pt-4">
+        {applyUrl && (
+          <a href={applyUrl} target="_blank" rel="noopener nofollow" className="btn-primary text-center">
+            Apply Online
+          </a>
+        )}
+        <a href="/contact" className={applyUrl ? "btn-outline text-center" : "btn-primary text-center"}>
           Contact Us About This Property
         </a>
         <a href="tel:4234724000" className="btn-outline text-center">
